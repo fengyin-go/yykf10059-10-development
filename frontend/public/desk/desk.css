@@ -116,6 +116,25 @@ article {
 article:first-child {
   border: 0;
 }
+article small {
+  display: block;
+}
+.tag {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+.tag-pending {
+  background: #fdf0d5;
+  color: #8a5a00;
+}
+.tag-claimed {
+  background: #dcefe4;
+  color: var(--accent);
+}
 output {
   display: block;
   color: var(--accent);

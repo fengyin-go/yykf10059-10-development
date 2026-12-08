@@ -1,9 +1,30 @@
 <!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#166554"><title>巡检随手记</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="stylesheet" href="./desk.css">
-</head><body><main><header><a href="/area">业务模块</a><h1>巡检随手记</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存。</p></header>
+</head><body><main><header><a href="/area">业务模块</a><h1>巡检随手记</h1><p>用手机记录点位与观察。首次打开后，可在离线状态下继续填写和保存。共用手机交班时，草稿按人分槽保存，凭领取号安全交接。</p></header>
 <output id="status" aria-live="polite"></output><section>
+  <h2>当前班次</h2>
+  <p><small id="worker-current"></small></p>
+  <form id="worker-form">
+    <label
+      >姓名或工号<input
+        id="worker-name"
+        required
+        maxlength="40"
+        autocomplete="off"
+        placeholder="例如：甲" /></label
+    ><label
+      >班次<input
+        id="worker-shift"
+        maxlength="40"
+        autocomplete="off"
+        placeholder="例如：早班 / 中班 / 夜班"
+    /></label>
+    <p><button id="worker-switch" type="submit">登记 / 换班</button></p>
+  </form>
+</section><section>
   <h2>现场观察</h2>
+  <p><small id="draft-owner"></small></p>
   <form id="form">
     <label
       >点位名称<input
@@ -19,14 +40,47 @@
       <button id="locate" class="secondary" type="button">记录当前位置</button
       ><small id="location"></small>
     </div>
-    <p><button>保存到本机</button></p>
+    <p><button id="save">保存到本机</button></p>
   </form>
-</section>
-<section>
+  <details>
+    <summary>交还此草稿给下一班</summary>
+    <label
+      >交班说明（全机可见；草稿正文与定位在领取前仅本人可见）<textarea
+        id="shared-note"
+        maxlength="500"
+        placeholder="例如：南坡二号还剩半段没测完，读数偏高需复核"
+      ></textarea
+    ></label>
+    <p>
+      <button id="handback" class="secondary" type="button">
+        生成交还号并锁定草稿
+      </button>
+    </p>
+  </details>
+</section><section>
+  <h2>交班待办</h2>
+  <p>
+    <small
+      >待领取草稿只公开交班说明；领取成功后正文与定位归接班人续写，交班待办随之更新。同一领取号重复提交只生效一次。</small
+    >
+  </p>
+  <form id="claim-form">
+    <label
+      >领取号<input
+        id="claim-code"
+        maxlength="12"
+        autocomplete="off"
+        placeholder="例如：K7Q2XM"
+    /></label>
+    <p><button id="claim" type="submit">领取草稿</button></p>
+  </form>
+  <div id="board"></div>
+</section><section>
   <div class="controls">
     <h2>本机日志</h2>
     <button id="export" class="secondary">导出日志</button>
   </div>
+  <p><small>仅显示当前班次身份保存的记录。</small></p>
   <div id="items"></div>
 </section>
 </main><script type="module" src="./main.js"></script></body></html>
